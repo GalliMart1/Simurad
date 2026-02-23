@@ -1,0 +1,58 @@
+module NavegacionBuque {
+
+    // 1. Definimos estados comunes para los sensores
+    enum EstadoSensor {
+        ESTADO_OK,         // Funcionamiento normal
+        ESTADO_DEGRADADO,  // Funcionando pero con baja precisión (Ej. pérdida de satélites)
+        ESTADO_FALLA       // Falla crítica, datos no confiables
+    };
+
+    // 2. Tópico para el Sistema de Posicionamiento Global (GPS)
+    struct PosicionGPS {
+        string id_sensor;        // Identificador del equipo (Ej. "GPS_BANDA_BABOR")
+        double latitud;          // Latitud en grados decimales
+        double longitud;         // Longitud en grados decimales
+        EstadoSensor estado;     // Salud del sensor
+        unsigned long long time; // Marca de tiempo (Epoch en milisegundos)
+    };
+
+    // 3. Tópico para el Girocompás (Dirección)
+    struct Rumbo {
+        string id_sensor;        // Identificador (Ej. "GIRO_PRINCIPAL")
+        float rumbo_verdadero;   // Grados de 0.0 a 359.9
+        EstadoSensor estado;
+        unsigned long long time;
+    };
+
+    // 4. Tópico para la Corredera (Velocidad)
+    struct Velocidad {
+        string id_sensor;        // Identificador (Ej. "CORREDERA_DOPPLER")
+        float nudos_agua;        // Velocidad sobre el agua (Speed Through Water)
+        float nudos_fondo;       // Velocidad sobre el fondo (Speed Over Ground)
+        EstadoSensor estado;
+        unsigned long long time;
+    };
+
+	// Tópico para los Blancos/Pistas del Radar
+    struct PistaRadar {
+        string id_sensor;        // Ej. "RADAR_BANDA_X"
+        long id_blanco;          // Número de pista (Track ID)
+        double latitud;
+        double longitud;
+        float rumbo;             // Rumbo del blanco detectado
+        float velocidad;         // Velocidad del blanco detectado
+    };
+};
+
+// 5. Directivas específicas para OpenDDS (Definición de Claves y Tipos)
+#pragma DCPS_DATA_TYPE "NavegacionBuque::PosicionGPS"
+#pragma DCPS_DATA_KEY "NavegacionBuque::PosicionGPS id_sensor"
+
+#pragma DCPS_DATA_TYPE "NavegacionBuque::Rumbo"
+#pragma DCPS_DATA_KEY "NavegacionBuque::Rumbo id_sensor"
+
+#pragma DCPS_DATA_TYPE "NavegacionBuque::Velocidad"
+#pragma DCPS_DATA_KEY "NavegacionBuque::Velocidad id_sensor"
+
+#pragma DCPS_DATA_TYPE "NavegacionBuque::PistaRadar"
+#pragma DCPS_DATA_KEY "NavegacionBuque::PistaRadar id_blanco"

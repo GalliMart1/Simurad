@@ -1,0 +1,22 @@
+# Archivos autogenerados por OpenDDS (IDL)
+*TypeSupport*
+*C.h
+*C.cpp
+*C.inl
+*S.h
+*S.cpp
+
+# Archivos de compilación de C++ y MPC
+*.o
+*.obj
+GNUmakefile
+*.depend
+MakeProjectCreator/
+
+# Ejecutables
+PublicadorSimulado
+SuscriptorNavegacion
+
+# Base de datos SQLite local
+registro_buque.db
+registro_buque.db-journal

@@ -1,0 +1,38 @@
+// Archivo: SistemaNaval.mpc
+
+project(*idl) : dcps {
+  TypeSupport_Files {
+    NavegacionBuque.idl
+  }
+  custom_only = 1
+}
+
+project(*Publicador) : dcpsexe, dcps_tcp {
+  exename   = PublicadorSimulado
+  after    += *idl
+
+  TypeSupport_Files {
+    NavegacionBuque.idl
+  }
+
+  Source_Files {
+    PublicadorSimulado.cpp
+  }
+}
+
+project(*Suscriptor) : dcpsexe, dcps_tcp {
+  exename   = SuscriptorNavegacion
+  after    += *idl
+  
+  lit_libs     += sqlite3
+
+  TypeSupport_Files {
+    NavegacionBuque.idl
+  }
+
+  Source_Files {
+    SuscriptorNavegacion.cpp
+    NavegacionListener.cpp
+    RadarListener.cpp
+  }
+}
